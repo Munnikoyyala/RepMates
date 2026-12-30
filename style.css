@@ -1,0 +1,716 @@
+/* =================================
+   REPMATES - DESIGN FOUNDATION
+================================= */
+
+/* 1. Design variables */
+:root {
+    --bg: #050706;
+    --glow: #101A10;
+    --card: #0E1410;
+    --card-light: #151F16;
+
+    --accent: #B7FF00;
+    --text: #F4F7F2;
+    --secondary: #A4AEA5;
+
+    --border: rgba(255, 255, 255, 0.09);
+    --radius: 18px;
+}
+
+/* 2. Reset default browser styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 3. Main webpage */
+body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* 4. Application container */
+#app {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 24px 20px 100px;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            var(--glow),
+            var(--bg) 65%
+        );
+}
+
+/* 5. Headings */
+h1, h2, h3 {
+    color: var(--text);
+    font-weight: 800;
+}
+
+/* 6. Secondary text */
+p {
+    color: var(--secondary);
+}
+
+/* 7. Common card design */
+.card {
+    background: linear-gradient(
+        145deg,
+        var(--card-light),
+        var(--card)
+    );
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+/* 8. Primary button */
+.primary-btn {
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 15px 20px;
+
+    background: var(--accent);
+    color: #101800;
+
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+
+    transition: transform 0.2s ease,
+                opacity 0.2s ease;
+}
+
+.primary-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* 9. Secondary button */
+.secondary-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+
+    padding: 12px 18px;
+    border-radius: 14px;
+    cursor: pointer;
+}
+
+/* 10. Mobile responsiveness */
+@media (max-width: 360px) {
+    #app {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+
+/* ===== HEADER ===== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.brand-icon {
+    background: var(--accent);
+    color: #101800;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+}
+
+.lime {
+    color: var(--accent);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.notification {
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #263923;
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+/* ===== WELCOME ===== */
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.date-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.welcome p:last-child {
+    font-size: 13px;
+}
+
+/* ===== DAILY MISSION ===== */
+
+.mission {
+    margin-bottom: 32px;
+    background: linear-gradient(145deg, #18251A, #0E1410);
+}
+
+.mission-top,
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tag,
+.mission-time {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.mission-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0;
+}
+
+.mission-content h2 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.mission-content p {
+    font-size: 12px;
+}
+
+.mission-emoji {
+    font-size: 42px;
+}
+
+.progress-info {
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.progress-info strong {
+    color: var(--accent);
+}
+
+.progress-track {
+    height: 7px;
+    border-radius: 20px;
+    background: #283329;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.mission-note {
+    text-align: center;
+    font-size: 11px;
+    margin-top: 13px;
+}
+
+/* ===== SECTIONS ===== */
+
+.section {
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+}
+
+.section-heading p {
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.week-label,
+.friends-count {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* ===== WEEKLY TRACKER ===== */
+
+.week-card {
+    padding: 18px 12px;
+}
+
+.week-days {
+    display: flex;
+    justify-content: space-between;
+}
+
+.day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--secondary);
+}
+
+.day b {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #202920;
+}
+
+.day.active b {
+    background: var(--accent);
+    color: #101800;
+}
+
+.consistency-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    margin-top: 18px;
+    padding-top: 15px;
+    font-size: 11px;
+}
+
+/* ===== FRIENDS ===== */
+
+.friend-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    margin-bottom: 10px;
+}
+
+.friend-avatar {
+    min-width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.avatar-one {
+    background: #42344B;
+    color: #E6B8FF;
+}
+
+.avatar-two {
+    background: #34434D;
+    color: #9DD8FF;
+}
+
+.avatar-three {
+    background: #493B2E;
+    color: #FFD49C;
+}
+
+.friend-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.friend-info strong {
+    font-size: 12px;
+}
+
+.friend-info p {
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.friend-status {
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 800;
+}
+
+.waiting {
+    color: #A4AEA5;
+}
+
+/* ===== MOTIVATION ===== */
+
+.motivation {
+    text-align: center;
+    padding: 24px 10px;
+    margin-bottom: 25px;
+}
+
+.motivation span {
+    font-size: 25px;
+}
+
+.motivation h3 {
+    font-size: 15px;
+    margin: 10px 0 5px;
+}
+
+.motivation p {
+    font-size: 11px;
+}
+
+/* ===== BOTTOM NAVIGATION ===== */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(440px, calc(100% - 24px));
+
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 5px;
+
+    background: rgba(20, 27, 21, 0.96);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    background: none;
+    border: none;
+    color: var(--secondary);
+    cursor: pointer;
+}
+
+.nav-item span {
+    font-size: 20px;
+}
+
+.nav-item small {
+    font-size: 9px;
+}
+
+.nav-item.selected {
+    color: var(--accent);
+    font-weight: 800;
+}
+
+/* ===== SMALL SCREENS ===== */
+
+@media (max-width: 360px) {
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .mission-content h2 {
+        font-size: 19px;
+    }
+
+    .day b {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+
+/* ===== WORKOUT POPUP ===== */
+
+.workout-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 200;
+}
+
+.workout-overlay.show {
+    display: flex;
+}
+
+.workout-modal {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    padding: 30px 22px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: #101810;
+    text-align: center;
+}
+
+.workout-modal h2 {
+    margin: 15px 0 5px;
+    font-size: 23px;
+}
+
+.workout-modal p {
+    font-size: 12px;
+}
+
+.close-btn {
+    position: absolute;
+    right: 18px;
+    top: 16px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.timer-circle {
+    width: 190px;
+    height: 190px;
+    margin: 28px auto;
+    border: 5px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(183, 255, 0, 0.10);
+}
+
+.timer-circle span {
+    color: var(--accent);
+    font-size: 43px;
+    font-weight: 800;
+}
+
+.timer-circle small {
+    color: var(--secondary);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+#workoutStatus {
+    margin-bottom: 20px;
+}
+
+.reset-btn {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* FRIEND CHEER BUTTONS */
+
+.cheer-btn {
+    background: rgba(183, 255, 0, 0.08);
+    color: var(--accent);
+    border: 1px solid rgba(183, 255, 0, 0.25);
+    padding: 8px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cheer-btn:hover {
+    background: rgba(183, 255, 0, 0.16);
+}
+
+.cheer-btn.sent {
+    background: var(--accent);
+    color: #101800;
+}
+
+.friend-card {
+    flex-wrap: wrap;
+}
+
+/* TOAST MESSAGE */
+
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: #101800;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    z-index: 300;
+    display: none;
+    width: max-content;
+    max-width: calc(100% - 30px);
+}
+
+.toast.show {
+    display: block;
+}
+
+/* GROUP CHALLENGES */
+
+.challenges-section {
+    margin-top: 25px;
+}
+
+.challenge-card {
+    margin-top: 15px;
+}
+
+.challenge-card h2 {
+    margin-top: 18px;
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+.challenge-card > p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.challenge-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 20px 0;
+    color: var(--secondary);
+    font-size: 11px;
+}
+
+.challenge-progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.challenge-progress-info strong {
+    color: var(--accent);
+}
+
+#challengeProgressBar {
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+#joinChallengeBtn {
+    margin-top: 22px;
+}
+
+#challengeMessage {
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* MY PROGRESS DASHBOARD */
+
+.progress-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(183, 255, 0, 0.08);
+    border-radius: 14px;
+    font-size: 22px;
+}
+
+.progress-stat-card p {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.progress-stat-card h2 {
+    font-size: 20px;
+    color: var(--accent);
+}
+
+#progressPage .consistency-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+#progressPage .consistency-message span {
+    font-size: 24px;
+}
+
+#progressPage .consistency-message p {
+    font-size: 12px;
+    line-height: 1.6;
+}

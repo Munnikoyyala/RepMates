@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RepMates - Every Rep Moves You Forward</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">R</div>
+            <span>Rep<span class="lime">Mates</span></span>
+        </div>
+
+        <div class="profile">
+            <span class="notification">●</span>
+            <div class="avatar">M</div>
+        </div>
+    </header>
+
+    <!-- WELCOME -->
+    <section class="welcome" id="homePage">
+        <p class="date-label">YOUR FITNESS JOURNEY STARTS HERE</p>
+        <h1>Hey, Munni! 👋</h1>
+        <p>Small steps today. Stronger you tomorrow.</p>
+    </section>
+
+    <!-- DAILY MISSION -->
+    <section class="mission card">
+
+        <div class="mission-top">
+            <span class="tag">TODAY'S MISSION</span>
+            <span class="mission-time">⏱ 10 MIN</span>
+        </div>
+
+        <div class="mission-content">
+            <div>
+                <h2>Let's get moving!</h2>
+                <p>A little movement is better than none.</p>
+            </div>
+
+            <div class="mission-emoji">🏃</div>
+        </div>
+
+        <div class="mission-progress">
+            <div class="progress-info">
+                <span>Today's progress</span>
+                <strong id="progressText">0 / 10 min</strong>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <button class="primary-btn" id="startBtn">
+            Start today's mission →
+        </button>
+
+        <p class="mission-note">No pressure. Just show up. 💚</p>
+
+    </section>
+
+    <!-- MY PROGRESS -->
+<section class="section" id="progressPage">
+
+    <div class="section-heading">
+        <div>
+            <h2>Your progress 🌱</h2>
+            <p>Every little effort counts.</p>
+        </div>
+
+        <span class="week-label">MY JOURNEY</span>
+    </div>
+
+    <!-- WORKOUT PROGRESS -->
+    <div class="progress-stat-card card">
+        <div class="stat-icon">🏃</div>
+        <div>
+            <p>Today's workout</p>
+            <h2 id="myWorkoutStat">0 / 10 min</h2>
+        </div>
+    </div>
+
+    <!-- CHALLENGE PROGRESS -->
+    <div class="progress-stat-card card">
+        <div class="stat-icon">⚡</div>
+        <div>
+            <p>7-Day Challenge</p>
+            <h2 id="myChallengeStat">0 / 7 days</h2>
+        </div>
+    </div>
+
+    <!-- FRIEND CHEERS -->
+    <div class="progress-stat-card card">
+        <div class="stat-icon">💚</div>
+        <div>
+            <p>Cheers sent</p>
+            <h2 id="myCheersStat">0 friends</h2>
+        </div>
+    </div>
+
+    <!-- MOTIVATION -->
+    <div class="consistency-message card">
+        <span>🌱</span>
+        <p id="progressMessage">
+            You're building a habit. Keep going at your own pace!
+        </p>
+    </div>
+
+</section>
+
+    <!-- FRIENDS ACTIVITY -->
+<section class="section" id="friendsPage">
+
+    <div class="section-heading">
+        <div>
+            <h2>Moving together</h2>
+            <p>Your friends are cheering you on.</p>
+        </div>
+
+        <span class="friends-count">3 friends</span>
+    </div>
+
+    <div class="friend-card card">
+        <div class="friend-avatar avatar-one">A</div>
+
+        <div class="friend-info">
+            <strong>Ananya</strong>
+            <p>Completed her morning walk</p>
+        </div>
+
+        <button class="cheer-btn" data-name="Ananya">
+            Send cheer 💚
+        </button>
+    </div>
+
+    <div class="friend-card card">
+        <div class="friend-avatar avatar-two">R</div>
+
+        <div class="friend-info">
+            <strong>Rahul</strong>
+            <p>Completed 15 minutes of yoga</p>
+        </div>
+
+        <button class="cheer-btn" data-name="Rahul">
+            Send cheer 💚
+        </button>
+    </div>
+
+    <div class="friend-card card">
+        <div class="friend-avatar avatar-three">S</div>
+
+        <div class="friend-info">
+            <strong>Sneha</strong>
+            <p>Just started her workout</p>
+        </div>
+
+        <button class="cheer-btn" data-name="Sneha">
+            Send cheer 💚
+        </button>
+    </div>
+
+</section>
+
+    <!-- MOTIVATION -->
+    <section class="motivation">
+        <span>💚</span>
+        <h3>You don't have to be perfect.</h3>
+        <p>You just have to keep coming back.</p>
+    </section>
+
+
+<!-- WORKOUT SESSION POPUP -->
+<div class="workout-overlay" id="workoutOverlay">
+
+    <div class="workout-modal">
+
+        <button class="close-btn" id="closeWorkout">✕</button>
+
+        <span class="tag">YOUR DAILY MISSION</span>
+
+        <h2>You've got this! 💚</h2>
+
+        <p>Take it one step at a time.</p>
+
+        <div class="timer-circle">
+            <span id="timerDisplay">10:00</span>
+            <small>MINUTES LEFT</small>
+        </div>
+
+        <p id="workoutStatus">Ready when you are!</p>
+
+        <button class="primary-btn" id="pauseBtn">
+            Start workout
+        </button>
+
+        <button class="secondary-btn reset-btn" id="resetBtn">
+            Reset session
+        </button>
+
+    </div>
+
+</div>
+
+<!-- CHALLENGES SECTION -->
+<section class="section challenges-section" id="challengesPage">
+
+    <div class="section-heading">
+        <div>
+            <h2>Group challenges ⚡</h2>
+            <p>Small goals. Stronger together.</p>
+        </div>
+    </div>
+
+    <div class="challenge-card card">
+
+        <span class="tag">WEEKLY CHALLENGE</span>
+
+        <h2>7-Day Movement Challenge</h2>
+
+        <p>Move for at least 10 minutes every day for 7 days.</p>
+
+        <div class="challenge-details">
+            <span>👥 3 friends</span>
+            <span>⏱ 10 min/day</span>
+        </div>
+
+        <div class="challenge-progress-info">
+            <span>Your progress</span>
+            <strong id="challengeProgressText">0 / 7 days</strong>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="challengeProgressBar"></div>
+        </div>
+
+        <button class="primary-btn" id="joinChallengeBtn">
+            Join challenge →
+        </button>
+
+        <p class="mission-note" id="challengeMessage">
+            Every small effort counts. 💚
+        </p>
+
+    </div>
+
+</section>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <button class="nav-item selected" data-page="home">
+            <span>⌂</span>
+            <small>Home</small>
+        </button>
+
+        <button class="nav-item" data-page="friends">
+            <span>♧</span>
+            <small>Friends</small>
+        </button>
+
+        <button class="nav-item" data-page="challenges">
+            <span>⚡</span>
+            <small>Challenges</small>
+        </button>
+
+        <button class="nav-item" data-page="progress">
+            <span>◷</span>
+            <small>Progress</small>
+        </button>
+
+    </nav>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
